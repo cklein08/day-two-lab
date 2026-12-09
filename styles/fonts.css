@@ -1,5 +1,29 @@
 /* stylelint-disable max-line-length */
 @font-face {
+  font-family: fredoka;
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url('../fonts/fredoka-semibold.ttf') format('truetype');
+}
+
+@font-face {
+  font-family: nunito;
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url('../fonts/nunito-regular.ttf') format('truetype');
+}
+
+@font-face {
+  font-family: nunito;
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url('../fonts/nunito-bold.ttf') format('truetype');
+}
+
+@font-face {
   font-family: roboto-condensed;
   font-style: normal;
   font-weight: 700;

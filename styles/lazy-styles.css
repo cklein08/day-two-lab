@@ -1,1 +1,163 @@
-/* add global styles that can be loaded post LCP here */
+footer ul,
+main .default-content-wrapper ul {
+  list-style: none;
+  padding-left: 0;
+}
+
+footer ul li,
+main .default-content-wrapper ul li {
+  position: relative;
+  padding-left: 1.9em;
+  margin: 0.4em 0;
+}
+
+footer ul li::before,
+main .default-content-wrapper ul li::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 0.15em;
+  width: 1.3em;
+  height: 1.3em;
+  background-color: var(--coral);
+  mask: url('/icons/paw.svg') center / contain no-repeat;
+  transform: rotate(-12deg);
+  pointer-events: none;
+}
+
+footer ul li:nth-child(even)::before,
+main .default-content-wrapper ul li:nth-child(even)::before {
+  background-color: var(--mint);
+  transform: rotate(12deg);
+}
+
+main h2 {
+  padding-bottom: 14px;
+}
+
+main h2::after {
+  content: '';
+  display: block;
+  width: 96px;
+  height: 14px;
+  margin-top: 6px;
+  background:
+    linear-gradient(var(--coral), var(--coral)) 0 0 / 100% 3px no-repeat,
+    linear-gradient(var(--mint), var(--mint)) 0 5px / 80% 3px no-repeat,
+    linear-gradient(var(--coral), var(--coral)) 0 10px / 60% 3px no-repeat;
+  border-radius: 3px;
+  pointer-events: none;
+}
+
+main h2::before {
+  content: '';
+  display: inline-block;
+  width: 1.1em;
+  height: 1.1em;
+  margin-right: 0.35em;
+  vertical-align: -0.12em;
+  background-color: var(--mint);
+  mask: url('/icons/paw.svg') center / contain no-repeat;
+  pointer-events: none;
+}
+
+main > .section:first-child > .default-content-wrapper:has(> h1):has(> p > picture:only-child) {
+  position: relative;
+  padding-bottom: 64px;
+}
+
+main > .section:first-child > .default-content-wrapper:has(> h1) > p > picture:only-child {
+  position: relative;
+  display: block;
+}
+
+main > .section:first-child > .default-content-wrapper:has(> h1) > p > picture:only-child::before,
+main > .section:first-child > .default-content-wrapper:has(> h1) > p > picture:only-child::after {
+  content: '';
+  position: absolute;
+  top: -18px;
+  width: 44px;
+  height: 44px;
+  background: var(--coral);
+  z-index: 1;
+  clip-path: polygon(50% 0, 100% 100%, 0 100%);
+  pointer-events: none;
+}
+
+main > .section:first-child > .default-content-wrapper:has(> h1) > p > picture:only-child::before {
+  left: 14%;
+  transform: rotate(-12deg);
+}
+
+main > .section:first-child > .default-content-wrapper:has(> h1) > p > picture:only-child::after {
+  right: 14%;
+  transform: rotate(12deg);
+}
+
+main > .section:first-child > .default-content-wrapper:has(> h1):has(> p > picture:only-child)::after {
+  content: '';
+  position: absolute;
+  left: 24px;
+  right: 24px;
+  bottom: 6px;
+  height: 36px;
+  background-color: var(--coral);
+  mask: url('/icons/paw.svg') 0 0 / 36px 36px repeat-x;
+  opacity: 0.35;
+  pointer-events: none;
+}
+
+@keyframes cat-pop-in {
+  from {
+    opacity: 0;
+    transform: translateY(24px) scale(0.92) rotate(-2deg);
+  }
+
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes cat-breathe {
+  0%, 100% { transform: none; }
+  50% { transform: translateY(-8px) scale(1.025) rotate(0.6deg); }
+}
+
+@keyframes paw-march {
+  from { mask-position: 0 0; }
+  to { mask-position: 144px 0; }
+}
+
+@keyframes wiggle {
+  0%, 100% { transform: none; }
+  25% { transform: rotate(-3deg); }
+  75% { transform: rotate(3deg); }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  main > .section:first-child > .default-content-wrapper:has(> h1) > p > picture:only-child img {
+    animation: cat-pop-in 0.9s ease-out both, cat-breathe 5s ease-in-out 1s infinite;
+    transform-origin: 50% 90%;
+  }
+
+  main > .section:first-child > .default-content-wrapper:has(> h1):has(> p > picture:only-child)::after {
+    animation: paw-march 6s linear infinite;
+  }
+
+  a.button:not([aria-disabled='true']):hover,
+  a.button:not([aria-disabled='true']):focus-visible {
+    animation: wiggle 0.4s ease-in-out;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) and (hover: hover) {
+  main > .section:first-child > .default-content-wrapper:has(> h1) > p > picture:only-child:hover img {
+    animation: wiggle 0.5s ease-in-out 2;
+  }
+}
+
+::selection {
+  background: var(--mint);
+  color: var(--dark-color);
+}
