@@ -5,6 +5,17 @@ Your project's description...
 - Preview: https://main--day-two-lab--cklein08.aem.page/
 - Live: https://main--day-two-lab--cklein08.aem.live/
 
+## Purrfectly Playful theme
+
+Theme tokens and the responsive, default-content introduction live in `styles/styles.css`.
+The introduction uses a first section with a heading and a picture in its own paragraph;
+it stacks below 900px. Cards display in three columns from 700px.
+Decorative paws, ears and motion live in `styles/lazy-styles.css`; animations and hover
+movement only run when reduced motion is not requested. No authoring model changes are needed.
+Fredoka (600) and Nunito (400/700) are self-hosted through the existing `styles/fonts.css`
+loader, with their Open Font Licenses in `fonts/`. The starter font declarations remain
+available as fallbacks. Optional cat interactions are not enabled.
+
 ## Documentation
 
 Before using the aem-boilerplate, we recommend you to go through the documentation on https://www.aem.live/docs/ and more specifically:

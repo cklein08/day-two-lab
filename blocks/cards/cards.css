@@ -3,21 +3,64 @@
   margin: 0;
   padding: 0;
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(257px, 1fr));
+  grid-template-columns: minmax(0, 1fr);
   gap: 24px;
 }
 
 .cards > ul > li {
-  border: 1px solid #dadada;
-  background-color: var(--background-color);
+  position: relative;
+  border: 3px solid var(--mint);
+  border-radius: var(--radius);
+  background-color: #fff;
+  overflow-wrap: anywhere;
 }
 
 .cards .cards-card-body {
-  margin: 16px;
+  padding: 48px 24px 24px;
+}
+
+.cards > ul > li:nth-child(even) {
+  border-color: var(--coral);
+}
+
+.cards > ul > li::after {
+  content: '';
+  position: absolute;
+  top: 12px;
+  right: 14px;
+  width: 30px;
+  height: 30px;
+  background-color: var(--coral);
+  mask: url('/icons/paw.svg') center / contain no-repeat;
+  opacity: 0.8;
+  transform: rotate(14deg);
+  pointer-events: none;
+}
+
+.cards > ul > li:nth-child(even)::after {
+  background-color: var(--mint);
 }
 
 .cards .cards-card-image {
   line-height: 0;
+  overflow: hidden;
+  border-radius: 17px 17px 0 0;
+}
+
+@media (width >= 700px) {
+  .cards > ul {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) and (hover: hover) {
+  .cards > ul > li {
+    transition: transform 0.2s ease;
+  }
+
+  .cards > ul > li:hover {
+    transform: translateY(-4px);
+  }
 }
 
 .cards > ul > li img {
