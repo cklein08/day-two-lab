@@ -21,6 +21,8 @@
   --coral: #ff7a6b;
   --mint: #8fd9c0;
   --radius: 20px;
+  --ink-color: #2b2438;
+  --card-background: #fff;
 
   /* fonts */
   --body-font-family: nunito, roboto, system-ui, sans-serif;
@@ -166,7 +168,7 @@ a.surprise-link:any-link {
   padding: 8px 18px;
   border-radius: 999px;
   background-color: var(--mint);
-  color: var(--dark-color);
+  color: var(--ink-color);
   font-weight: 700;
 }
 
@@ -212,7 +214,7 @@ a.button.primary,
 button.button.primary {
   border-color: var(--text-color);
   background-color: var(--coral);
-  color: var(--dark-color);
+  color: var(--ink-color);
 }
 
 a.button.primary:hover,
@@ -221,7 +223,7 @@ button.button.primary:hover,
 button.button.primary:focus-visible {
   border-color: var(--dark-color);
   background-color: var(--mint);
-  color: var(--dark-color);
+  color: var(--ink-color);
 }
 
 a.button.primary[aria-disabled="true"],
@@ -336,7 +338,7 @@ main .section.highlight {
 }
 
 /* The authored intro is default content, with its picture nested in a paragraph. */
-main > .section:first-child > .default-content-wrapper:has(> h1):has(> p > picture:only-child) {
+main > .section:first-child > .default-content-wrapper:has(> h1):has(> p > picture:first-child) {
   display: grid;
   gap: 24px;
   align-items: center;
@@ -344,12 +346,12 @@ main > .section:first-child > .default-content-wrapper:has(> h1):has(> p > pictu
   padding-bottom: 32px;
 }
 
-main > .section:first-child > .default-content-wrapper:has(> h1):has(> p > picture:only-child) > * {
+main > .section:first-child > .default-content-wrapper:has(> h1):has(> p > picture:first-child) > * {
   min-width: 0;
   margin: 0;
 }
 
-main > .section:first-child > .default-content-wrapper:has(> h1) > p > picture:only-child img {
+main > .section:first-child > .default-content-wrapper:has(> h1) > p > picture:first-child img {
   display: block;
   box-sizing: border-box;
   width: 100%;
@@ -358,16 +360,16 @@ main > .section:first-child > .default-content-wrapper:has(> h1) > p > picture:o
 }
 
 @media (width >= 900px) {
-  main > .section:first-child > .default-content-wrapper:has(> h1):has(> p > picture:only-child) {
+  main > .section:first-child > .default-content-wrapper:has(> h1):has(> p > picture:first-child) {
     grid-template-columns: repeat(2, minmax(0, 1fr));
     column-gap: 40px;
   }
 
-  main > .section:first-child > .default-content-wrapper:has(> h1):has(> p > picture:only-child) > * {
+  main > .section:first-child > .default-content-wrapper:has(> h1):has(> p > picture:first-child) > * {
     grid-column: 1;
   }
 
-  main > .section:first-child > .default-content-wrapper:has(> h1) > p:has(> picture:only-child) {
+  main > .section:first-child > .default-content-wrapper:has(> h1) > p:has(> picture:first-child) {
     grid-column: 2;
     grid-row: 1 / span 3;
   }

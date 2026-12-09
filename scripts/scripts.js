@@ -205,6 +205,7 @@ async function loadLazy(doc) {
  */
 function loadDelayed() {
   import('./consent-check.js');
+  import('./cat-extras.js').then(({ default: initCatExtras }) => initCatExtras());
   // load anything that can be postponed to the latest here
 }
 

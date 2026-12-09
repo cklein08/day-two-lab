@@ -61,18 +61,18 @@ main h2::before {
   pointer-events: none;
 }
 
-main > .section:first-child > .default-content-wrapper:has(> h1):has(> p > picture:only-child) {
+main > .section:first-child > .default-content-wrapper:has(> h1):has(> p > picture:first-child) {
   position: relative;
   padding-bottom: 64px;
 }
 
-main > .section:first-child > .default-content-wrapper:has(> h1) > p > picture:only-child {
+main > .section:first-child > .default-content-wrapper:has(> h1) > p > picture:first-child {
   position: relative;
   display: block;
 }
 
-main > .section:first-child > .default-content-wrapper:has(> h1) > p > picture:only-child::before,
-main > .section:first-child > .default-content-wrapper:has(> h1) > p > picture:only-child::after {
+main > .section:first-child > .default-content-wrapper:has(> h1) > p > picture:first-child::before,
+main > .section:first-child > .default-content-wrapper:has(> h1) > p > picture:first-child::after {
   content: '';
   position: absolute;
   top: -18px;
@@ -84,17 +84,17 @@ main > .section:first-child > .default-content-wrapper:has(> h1) > p > picture:o
   pointer-events: none;
 }
 
-main > .section:first-child > .default-content-wrapper:has(> h1) > p > picture:only-child::before {
+main > .section:first-child > .default-content-wrapper:has(> h1) > p > picture:first-child::before {
   left: 14%;
   transform: rotate(-12deg);
 }
 
-main > .section:first-child > .default-content-wrapper:has(> h1) > p > picture:only-child::after {
+main > .section:first-child > .default-content-wrapper:has(> h1) > p > picture:first-child::after {
   right: 14%;
   transform: rotate(12deg);
 }
 
-main > .section:first-child > .default-content-wrapper:has(> h1):has(> p > picture:only-child)::after {
+main > .section:first-child > .default-content-wrapper:has(> h1):has(> p > picture:first-child)::after {
   content: '';
   position: absolute;
   left: 24px;
@@ -136,12 +136,12 @@ main > .section:first-child > .default-content-wrapper:has(> h1):has(> p > pictu
 }
 
 @media (prefers-reduced-motion: no-preference) {
-  main > .section:first-child > .default-content-wrapper:has(> h1) > p > picture:only-child img {
+  main > .section:first-child > .default-content-wrapper:has(> h1) > p > picture:first-child img {
     animation: cat-pop-in 0.9s ease-out both, cat-breathe 5s ease-in-out 1s infinite;
     transform-origin: 50% 90%;
   }
 
-  main > .section:first-child > .default-content-wrapper:has(> h1):has(> p > picture:only-child)::after {
+  main > .section:first-child > .default-content-wrapper:has(> h1):has(> p > picture:first-child)::after {
     animation: paw-march 6s linear infinite;
   }
 
@@ -152,12 +152,12 @@ main > .section:first-child > .default-content-wrapper:has(> h1):has(> p > pictu
 }
 
 @media (prefers-reduced-motion: no-preference) and (hover: hover) {
-  main > .section:first-child > .default-content-wrapper:has(> h1) > p > picture:only-child:hover img {
+  main > .section:first-child > .default-content-wrapper:has(> h1) > p > picture:first-child:hover img {
     animation: wiggle 0.5s ease-in-out 2;
   }
 }
 
 ::selection {
   background: var(--mint);
-  color: var(--dark-color);
+  color: var(--ink-color);
 }

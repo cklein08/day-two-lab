@@ -11,7 +11,7 @@
   position: relative;
   border: 3px solid var(--mint);
   border-radius: var(--radius);
-  background-color: #fff;
+  background-color: var(--card-background);
   overflow-wrap: anywhere;
 }
 
