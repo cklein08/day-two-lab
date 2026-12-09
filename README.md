@@ -14,7 +14,16 @@ Decorative paws, ears and motion live in `styles/lazy-styles.css`; animations an
 movement only run when reduced motion is not requested. No authoring model changes are needed.
 Fredoka (600) and Nunito (400/700) are self-hosted through the existing `styles/fonts.css`
 loader, with their Open Font Licenses in `fonts/`. The starter font declarations remain
-available as fallbacks. Optional cat interactions are not enabled.
+available as fallbacks.
+
+The delayed `scripts/cat-extras.js` module loads its own stylesheet and adds an orange
+pointer follower (fine pointers only), a hero-photo button that reveals a surprise after
+five quick mouse or keyboard activations, and a night-mode toggle. The follower naps after
+3.5 seconds of inactivity and stops scheduling frames when settled, hidden or disabled by
+pointer/motion preferences. Reduced motion keeps the surprise message without its effects.
+Night mode persists under the `purr-theme` localStorage key; blocked storage is reported
+in the console and leaves the current page toggle functional.
+Run `npm test` for focused interaction-state tests using Node's built-in runner.
 
 ## Documentation
 
